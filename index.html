@@ -1,52 +1,3 @@
-<!--
-<!DOCTYPE html>
-<html lang="cs">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prescom s.r.o. – Revize a realizace</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="icon" href="img/logo_kostky_35-35.png" type="image/png">
-</head>
-<body>
-  <header>
-    <div class="logo">
-      <img src="img/logo_kostky_35-35.png" alt="Prescom s.r.o.">
-    </div>
-    <nav>
-      <ul>
-        <li><a href="revize.html">Revize</a></li>
-        <li><a href="realizace.html">Realizace</a></li>
-        <li><a href="#kontakt">Kontakt</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <section class="hero">
-    <h1>Prescom s.r.o.</h1>
-    <p>Revize elektro, elektroinstalační práce a údržba</p>
-  </section>
-
-  <section class="split">
-    <div class="branch">
-      <h2>Revize</h2>
-      <p>Revize elektrických zařízení, hromosvodů a technologií.</p>
-      <a href="revize.html" class="btn">Více o revizích</a>
-    </div>
-    <div class="branch">
-      <h2>Realizace</h2>
-      <p>Elektroinstalace, preventivní údržba včetně dokumentace a HSE kontroly.</p>
-      <a href="realizace.html" class="btn">Více o realizacích</a>
-    </div>
-  </section>
-
-  <footer id="kontakt">
-    <p>© 2025 Prescom s.r.o. | <a href="mailto:info@pres-com.cz">info@pres-com.cz</a> | T: 739 535 834</p>
-    <p>Čechova 871, 66501 Rosice</p>
-  </footer>
-</body>
-</html>
--->
 <!DOCTYPE html>
 <html lang="cs">
 <head>
@@ -55,6 +6,7 @@
   <title>Revize Stehlík – revize elektro, rozvaděčů, hromosvodů | Prescom s.r.o.</title>
   <meta name="description" content="Revize elektroinstalací, rozvaděčů, hromosvodů, strojů a elektrospotřebičů. Kontrola antistatických podlah. Ing. Pavel Stehlík – revizní technik E2A, Prescom s.r.o.">
   <link rel="icon" href="favicon.ico" />
+  <link rel="canonical" href="https://www.revizestehlik.cz/" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
@@ -65,8 +17,6 @@
       --accent:#f77f00;     /* oranžová */
       --bg:#f6f7fb;         /* světlé pozadí */
       --text:#1f2a37;
-      /* POZADÍ HRDINY – nahraď za lokální soubor (např. assets/img/hero.jpg) */
-      --hero-img:url('https://images.unsplash.com/photo-1518779578993-ec3579fee39f?auto=format&fit=crop&w=1600&q=80');
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
@@ -99,13 +49,7 @@
     .hero{
       position:relative; overflow:hidden; color:#fff; text-align:center;
       background: var(--main);
-    }
-    .hero::before{
-      content:""; position:absolute; inset:0;
-      background:
-        linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.45)),
-        var(--hero-img) center/cover no-repeat;
-      z-index:-2;
+      isolation:isolate; /* vlastní vrstva, aby dekorace nezmizela za pozadím */
     }
     /* jemný pattern přes data-URI SVG */
     .hero::after{
@@ -160,13 +104,15 @@
     /* FORM */
     .card-form{border-left:5px solid var(--accent)}
     form{display:grid; gap:12px; margin-top:8px}
+    button{font:inherit}
     input, textarea{
       width:100%; padding:10px 12px; border:1px solid #d1d5db; border-radius:10px; font:inherit; background:#fff;
     }
     textarea{min-height:120px; resize:vertical}
     .status{display:none; font-weight:700; margin-top:6px}
-    .status.ok{display:block; color:#15803d}
-    .status.err{display:block; color:#b91c1c}
+    .status.ok{color:#15803d}
+    .status.err{color:#b91c1c}
+    button[disabled]{opacity:.6; cursor:wait}
 
     /* FOOTER */
     footer{padding:26px 18px; text-align:center; color:#6b7280}
@@ -186,7 +132,7 @@
   <div class="nav">
     <div class="nav-inner">
       <a href="#" class="brand">
-        <img src="logo_revize.png" alt="Revize Stehlík logo" loading="lazy">
+        <img src="logo_revize.png" alt="Revize Stehlík logo" width="36" height="36">
         <span>Revize Stehlík</span>
       </a>
       <nav class="menu">
@@ -211,7 +157,7 @@
     <!-- šikmý oddělovač -->
     <div class="wave">
       <svg viewBox="0 0 1440 90" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-        <path d="M0,64 C240,16 480,16 720,48 C960,80 1200,80 1440,48 L1440,0 L0,0 Z" fill="#f6f7fb"></path>
+        <path d="M0,64 C240,16 480,16 720,48 C960,80 1200,80 1440,48 L1440,90 L0,90 Z" fill="#f6f7fb"></path>
       </svg>
     </div>
   </header>
@@ -358,9 +304,17 @@
     const err = document.getElementById('form-err');
     form?.addEventListener('submit', async (e)=>{
       e.preventDefault();
+      const btn = form.querySelector('button[type="submit"]');
       ok.style.display = err.style.display = 'none';
-      const res = await fetch(form.action, { method:'POST', body:new FormData(form), headers:{Accept:'application/json'}});
-      if(res.ok){ form.reset(); ok.style.display='block'; } else { err.style.display='block'; }
+      btn.disabled = true;
+      try{
+        const res = await fetch(form.action, { method:'POST', body:new FormData(form), headers:{Accept:'application/json'}});
+        if(res.ok){ form.reset(); ok.style.display='block'; } else { err.style.display='block'; }
+      }catch(_){
+        err.style.display='block';
+      }finally{
+        btn.disabled = false;
+      }
     });
   </script>
 </body>

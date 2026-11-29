@@ -5,5 +5,5 @@ Běží na GitHub Pages: https://www.revizestehlik.cz
 
 ## Obsah
 
-- HTML + CSS (bez JS)
+- Jedna stránka `index.html` (HTML + CSS, drobný JS pro formulář přes Formspree)
 
